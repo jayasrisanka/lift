@@ -1,0 +1,26 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8200:8200"
+    environment:
+      # Leave empty to use the offline readout template instead of Claude.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LIFT_MODEL: ${LIFT_MODEL:-claude-sonnet-5-5}
+      LIFT_CORS_ORIGINS: http://localhost:3000
+    volumes:
+      - lift-data:/data
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8200
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  lift-data:

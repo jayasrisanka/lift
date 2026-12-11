@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+backend/.lift-data/
+node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+*.tsbuildinfo
+.env
+.DS_Store
